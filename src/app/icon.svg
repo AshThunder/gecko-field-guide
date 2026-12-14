@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <circle cx="32" cy="32" r="30" fill="#1B6B4A" />
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#F7F3E8" stroke-width="1.2" stroke-opacity="0.72" />
+  <circle cx="32" cy="32" r="23.5" fill="none" stroke="#D7B26D" stroke-width="0.7" stroke-opacity="0.65" />
+  <!-- Engraved Botanical Leaf & Gecko-Crest Monogram -->
+  <path
+    d="M32 13 C42.5 18.5 47.5 29.5 44.5 40.5 C41.5 48.5 36.2 51.5 32 51.5 C27.8 51.5 22.5 48.5 19.5 40.5 C16.5 29.5 21.5 18.5 32 13 Z"
+    fill="none"
+    stroke="#F7F3E8"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Central Spine & Botanical Veins -->
+  <path
+    d="M32 15.5 L32 53"
+    fill="none"
+    stroke="#F7F3E8"
+    stroke-width="1.7"
+    stroke-linecap="round"
+  />
+  <path
+    d="M32 23 L24.5 28.5 M32 23 L39.5 28.5 M32 32 L22.5 37.5 M32 32 L41.5 37.5 M32 41 L25.5 45.2 M32 41 L38.5 45.2"
+    fill="none"
+    stroke="#F7F3E8"
+    stroke-width="1.35"
+    stroke-linecap="round"
+  />
+  <!-- Brass Apical Crest Dot -->
+  <circle cx="32" cy="19.5" r="2.2" fill="#F7F3E8" />
+</svg>

@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Editorial & Archival Font Families */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Archival Paper Surfaces (Light-Only Print Monograph) */
+  --color-vellum: #F7F3E8;
+  --color-plate: #FDFBF5;
+  --color-tray: #EDE7D6;
+  --color-vellum-hover: #F1EBDC;
+
+  /* Hairlines & Structural Rules */
+  --color-hairline: #C7BEA8;
+  --color-hairline-inner: #DDD5C3;
+  --color-input-border: #6B786D;
+
+  /* Botanical Inks (WCAG AA/AAA Verified) */
+  --color-ink: #132A1E;
+  --color-ink-secondary: #3A5044;
+  --color-ink-muted: #4E6155;
+
+  /* Primary Interactive Accent (Locked: Spruce Emerald) */
+  --color-spruce: #1B6B4A;
+  --color-spruce-hover: #145339;
+  --color-spruce-wash: #E4EFE8;
+
+  /* Semantic Copperplate Data Pigments */
+  --color-brass: #9E6B1E;
+  --color-brass-ink: #7D5314;
+  --color-brass-wash: #F5EBD6;
+
+  --color-slate: #2E5D66;
+  --color-slate-ink: #224B54;
+  --color-slate-wash: #E3EEF0;
+
+  --color-vermilion: #B83227;
+  --color-vermilion-ink: #9C261D;
+  --color-vermilion-wash: #F7E4E1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: #F7F3E8;
+  color: #132A1E;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F7F3E8;
+  color: #132A1E;
+  font-family: var(--font-body);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Fixed GPU-Safe Archival Vellum Grain (<280 bytes SVG) */
+.archival-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archival Skeleton Shimmer */
+@keyframes archival-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.archival-skeleton {
+  background-color: #EDE7D6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archival-skeleton {
+    background-image: linear-gradient(
+      90deg,
+      #EDE7D6 0%,
+      #F7F3E8 50%,
+      #EDE7D6 100%
+    );
+    background-size: 200% 100%;
+    animation: archival-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Crisp Print Focus Ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #1B6B4A;
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: #E4EFE8;
+  color: #132A1E;
 }

@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local-only hackathon submission kit (kept out of public repo)
+SUBMISSION_KIT.md
+
 # demo recordings and scratch captures
 demo/
 
